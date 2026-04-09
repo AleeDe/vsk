@@ -413,15 +413,15 @@ const HomePage: React.FC = () => {
                 </span>
               </motion.div>
 
-              <motion.h1 variants={fadeUp} className="font-display font-black text-5xl sm:text-6xl lg:text-7xl text-white leading-tight mb-6 tracking-tight text-balance">
+              <motion.h1 variants={fadeUp} className="font-display font-black text-4xl sm:text-6xl lg:text-7xl text-white leading-tight mb-4 sm:mb-6 tracking-tight text-balance">
                 Plan, Book, and Pack
                 <br />
-                <span className="inline-flex flex-wrap gap-x-3 text-sky-200">
+                <span className="inline-flex flex-wrap gap-x-2 sm:gap-x-3 text-sky-200">
                   {headlineWords.join(' ')}
                 </span>
               </motion.h1>
 
-              <motion.p variants={fadeUp} className="max-w-2xl text-lg leading-relaxed text-slate-100/90 sm:text-xl mb-8 text-pretty">
+              <motion.p variants={fadeUp} className="max-w-2xl text-base leading-relaxed text-slate-100/90 sm:text-xl md:text-lg lg:text-xl mb-6 sm:mb-8 text-pretty">
                 Book trusted stays and services, then add essentials in one cart.
                 Fewer steps, faster checkout.
               </motion.p>
@@ -441,13 +441,13 @@ const HomePage: React.FC = () => {
 
               {/* ─── Search Box ─── */}
               <motion.div variants={fadeUp} className="rounded-3xl border border-white/20 bg-white/10 p-2 backdrop-blur-xl shadow-[0_20px_60px_rgba(2,6,23,0.4)]">
-                {/* Tabs - Redesigned with Fitts's and Hick's Law (larger touch targets, clearer binary state) */}
-                <div className="mb-2 flex w-full sm:w-fit bg-slate-900/40 rounded-2xl p-1.5 mx-1 mt-1">
+                {/* Tabs - Redesigned with Fitts's and Hick's Law */}
+                <div className="mb-2 flex w-full sm:w-fit bg-slate-900/40 rounded-2xl p-1 sm:p-1.5 mx-auto sm:mx-1 mt-1">
                   {(['services', 'products'] as const).map((tab) => (
                     <button
                       key={tab}
                       onClick={() => setSearchTab(tab)}
-                      className={`flex-1 sm:flex-none relative rounded-xl px-8 py-3 text-sm font-bold capitalize transition-all duration-300 ${
+                      className={`flex-1 sm:flex-none relative rounded-xl px-4 py-2.5 sm:px-8 sm:py-3 text-xs sm:text-sm font-bold capitalize transition-all duration-300 ${
                         searchTab === tab
                           ? 'text-slate-900 bg-white shadow-sm scale-[1.02]'
                           : 'text-white/80 hover:text-white hover:bg-white/10'
@@ -458,9 +458,9 @@ const HomePage: React.FC = () => {
                   ))}
                 </div>
 
-                <form onSubmit={handleSearch} className="flex flex-col gap-2 p-1 sm:flex-row">
+                <form onSubmit={handleSearch} className="flex flex-col gap-2 p-1 sm:flex-row w-full">
                   {/* Search Input - Wrapped label for larger click target */}
-                  <label className="flex flex-1 items-center gap-3 rounded-2xl bg-white px-5 py-4 focus-within:ring-4 focus-within:ring-sky-400/40 transition-all cursor-text group hover:shadow-lg">
+                  <label className="flex w-full flex-1 items-center gap-3 rounded-2xl bg-white px-4 py-3 sm:px-5 sm:py-4 focus-within:ring-4 focus-within:ring-sky-400/40 transition-all cursor-text group hover:shadow-lg">
                     <Search size={22} className="text-sky-600 flex-shrink-0 group-focus-within:text-sky-500 transition-colors" />
                     <input
                       type="text"
@@ -471,7 +471,7 @@ const HomePage: React.FC = () => {
                     />
                   </label>
                   {searchTab === 'services' && (
-                    <label className="flex items-center gap-3 rounded-2xl bg-white px-5 py-4 sm:w-60 focus-within:ring-4 focus-within:ring-sky-400/40 transition-all cursor-text group hover:shadow-lg">
+                    <label className="flex w-full sm:w-60 items-center gap-3 rounded-2xl bg-white px-4 py-3 sm:px-5 sm:py-4 focus-within:ring-4 focus-within:ring-sky-400/40 transition-all cursor-text group hover:shadow-lg">
                       <MapPin size={22} className="text-teal-600 flex-shrink-0 group-focus-within:text-teal-500 transition-colors" />
                       <input
                         type="text"
@@ -482,11 +482,11 @@ const HomePage: React.FC = () => {
                       />
                     </label>
                   )}
-                  <MagneticWrap className="shrink-0" disabled={shouldReduceMotion}>
+                  <MagneticWrap className="shrink-0 w-full sm:w-auto" disabled={shouldReduceMotion}>
                     <Button
                       type="submit"
                       variant="gradient"
-                      className="h-[60px] w-full min-w-[160px] px-8 text-base font-extrabold sm:w-auto rounded-2xl shadow-xl shadow-teal-500/20 active:scale-95 transition-all"
+                      className="h-[52px] sm:h-[60px] w-full px-4 sm:px-8 text-base font-extrabold sm:w-auto rounded-2xl shadow-xl shadow-teal-500/20 active:scale-95 transition-all"
                       rightIcon={<ArrowRight size={20} />}
                     >
                       Search
@@ -527,7 +527,7 @@ const HomePage: React.FC = () => {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Section>
-            <motion.div variants={fadeUp} className="flex items-center justify-between mb-10">
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8 sm:mb-10">
               <div>
                 <p className="section-label mb-1">Curated Services</p>
                 <h2 className="section-title">Start With The Right Service</h2>
@@ -560,7 +560,7 @@ const HomePage: React.FC = () => {
       <section className="py-16 bg-gradient-to-b from-slate-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Section>
-            <motion.div variants={fadeUp} className="flex items-center justify-between mb-10">
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8 sm:mb-10">
               <div>
                 <p className="section-label mb-1">Featured Stays</p>
                 <h2 className="section-title">Top Accommodations</h2>
@@ -725,7 +725,7 @@ const HomePage: React.FC = () => {
       <section className="py-16 bg-gradient-to-b from-white to-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Section>
-            <motion.div variants={fadeUp} className="flex items-center justify-between mb-10">
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8 sm:mb-10">
               <div>
                 <p className="section-label mb-1">Travel Products</p>
                 <h2 className="section-title">Shop for Your Trip</h2>
@@ -746,7 +746,7 @@ const HomePage: React.FC = () => {
             <motion.div variants={fadeUp} className="mt-10 flex flex-wrap gap-4 justify-center">
               {PRODUCT_ICONS.map((cat) => (
                 <Link key={cat.label} to={cat.href} className="group block focus:outline-none focus:ring-4 focus:ring-teal-500/20 rounded-2xl">
-                  <div className="flex flex-col items-center justify-center gap-3 px-8 py-5 bg-white rounded-2xl border-2 border-gray-100 hover:border-teal-400 hover:bg-teal-50/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-teal-500/10 transition-all duration-300 min-w-[140px] sm:min-w-[160px]">
+                    <div className="flex flex-col items-center justify-center gap-3 px-4 sm:px-8 py-5 bg-white rounded-2xl border-2 border-gray-100 hover:border-teal-400 hover:bg-teal-50/50 hover:-translate-y-1 hover:shadow-lg hover:shadow-teal-500/10 transition-all duration-300 w-[calc(50%-0.5rem)] sm:w-auto sm:min-w-[160px]">
                     <span className="text-3xl text-teal-600 group-hover:scale-110 transition-transform duration-300 flex items-center justify-center h-10 w-10">
                       {typeof cat.icon === 'string' ? cat.icon : <cat.icon size={32} />}
                     </span>
