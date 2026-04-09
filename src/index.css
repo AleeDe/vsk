@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ──────────────────────────────────────────────────────────────────────
+   VSK Design System – Global CSS
+────────────────────────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    --color-primary:      #2D7FCC;
+    --color-teal:         #0A9396;
+    --color-dark:         #0D1B2A;
+    --color-surface:      #F8FAFC;
+    --navbar-height:      72px;
+    --sidebar-width:      260px;
+    --radius-card:        1rem;
+    --transition-base:    0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-sans text-gray-900 bg-white;
+    font-feature-settings: 'cv11', 'ss01';
+    font-variation-settings: 'opsz' auto;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar              { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track        { @apply bg-gray-100; }
+  ::-webkit-scrollbar-thumb        { @apply bg-gray-300 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover  { @apply bg-gray-400; }
+
+  /* Focus ring */
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-primary-100 text-primary-900;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* ─── Glassmorphism ─── */
+  .glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .glass-dark {
+    background: rgba(13, 27, 42, 0.8);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  /* ─── Card ─── */
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-gray-100 overflow-hidden;
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+  }
+
+  .card:hover {
+    @apply shadow-card-hover -translate-y-1;
+  }
+
+  .card-dark {
+    @apply bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden;
+  }
+
+  /* ─── Gradient Text ─── */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #2D7FCC, #0A9396);
+  }
+
+  .gradient-text-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #f59e0b, #d97706);
+  }
+
+  /* ─── Section Titles ─── */
+  .section-label {
+    @apply text-xs font-semibold tracking-widest uppercase text-primary-600;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-4xl font-bold text-gray-900 leading-tight;
+  }
+
+  .section-subtitle {
+    @apply text-base md:text-lg text-gray-500 leading-relaxed;
+  }
+
+  /* ─── Skeleton loader ─── */
+  .skeleton {
+    @apply bg-gray-200 rounded-lg overflow-hidden relative;
+  }
+
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.6) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  /* ─── Badges ─── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .badge-blue    { @apply badge bg-primary-50 text-primary-700 border border-primary-100; }
+  .badge-teal    { @apply badge bg-teal-50 text-teal-700 border border-teal-100; }
+  .badge-green   { @apply badge bg-green-50 text-green-700 border border-green-100; }
+  .badge-amber   { @apply badge bg-amber-50 text-amber-700 border border-amber-100; }
+  .badge-red     { @apply badge bg-red-50 text-red-700 border border-red-100; }
+  .badge-gray    { @apply badge bg-gray-100 text-gray-600 border border-gray-200; }
+  .badge-purple  { @apply badge bg-purple-50 text-purple-700 border border-purple-100; }
+
+  /* Status badges */
+  .status-draft     { @apply badge bg-gray-100 text-gray-600; }
+  .status-pending   { @apply badge bg-amber-50 text-amber-700; }
+  .status-active    { @apply badge bg-green-50 text-green-700; }
+  .status-rejected  { @apply badge bg-red-50 text-red-700; }
+  .status-cancelled { @apply badge bg-gray-100 text-gray-500; }
+
+  /* ─── Dividers ─── */
+  .divider {
+    @apply w-full h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent;
+  }
+
+  /* ─── Background effects ─── */
+  .bg-dot-pattern {
+    background-image: radial-gradient(circle, #cbd5e1 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(rgba(45,127,204,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45,127,204,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* ─── Input styles ─── */
+  .input {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-gray-900 text-sm
+           placeholder-gray-400 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+           hover:border-gray-300;
+  }
+
+  .input-error {
+    @apply border-red-300 focus:ring-red-400;
+  }
+
+  /* ─── Price tag ─── */
+  .price-tag {
+    @apply font-display font-bold text-gray-900;
+  }
+
+  .price-strike {
+    @apply text-gray-400 line-through text-sm;
+  }
+
+  /* ─── Rating stars ─── */
+  .star-filled { @apply text-amber-400; }
+  .star-empty  { @apply text-gray-300; }
+
+  /* ─── Hero overlay ─── */
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(13, 27, 42, 0.3) 0%,
+      rgba(13, 27, 42, 0.6) 60%,
+      rgba(13, 27, 42, 0.85) 100%
+    );
+  }
+
+  /* ─── Scroll snap ─── */
+  .snap-x-mandatory {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .snap-start { scroll-snap-align: start; }
+
+  /* ─── Hover card effect ─── */
+  .hover-lift {
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                box-shadow 0.25s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+
+  /* ─── Gradient border ─── */
+  .gradient-border {
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, #2D7FCC, #0A9396) border-box;
+  }
+}
+
+@layer utilities {
+  /* ─── Line clamp ─── */
+  .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* ─── Aspect ratios ─── */
+  .aspect-card    { aspect-ratio: 4 / 3; }
+  .aspect-hero    { aspect-ratio: 16 / 7; }
+  .aspect-square  { aspect-ratio: 1; }
+
+  /* ─── Text utilities ─── */
+  .text-balance   { text-wrap: balance; }
+  .text-pretty    { text-wrap: pretty; }
+
+  /* ─── Safe area ─── */
+  .pb-safe        { padding-bottom: env(safe-area-inset-bottom); }
+  .pt-safe        { padding-top: env(safe-area-inset-top); }
+
+  /* ─── No scrollbar ─── */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar                    { -ms-overflow-style: none; scrollbar-width: none; }
+}
